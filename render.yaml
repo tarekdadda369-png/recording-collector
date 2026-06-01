@@ -1,0 +1,24 @@
+# Render Blueprint for the Recording Collector (the online inbox).
+# This folder is SELF-CONTAINED — make it the root of a GitHub repo, then on Render:
+#   New → Blueprint → pick the repo  (Render auto-reads this file from the repo root)
+# It provisions the web service + a persistent disk automatically.
+#
+# NOTE: a Render Blueprint (render.yaml) must sit at the REPO ROOT. So push the *contents*
+# of this collector/ folder as the repo (app.py, requirements.txt, render.yaml at the top).
+services:
+  - type: web
+    name: recording-collector
+    runtime: python
+    plan: starter            # starter (or higher) is required to attach a persistent disk
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: COLLECTOR_TOKEN
+        generateValue: true  # Render generates a strong secret; copy it into the recorder's .env
+      - key: DATA_DIR
+        value: /var/data     # must match the disk mountPath below
+    disk:
+      name: recordings
+      mountPath: /var/data   # recordings persist here across deploys/restarts
+      sizeGB: 1              # recordings are tiny JSON; 1 GB holds tens of thousands

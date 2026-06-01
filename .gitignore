@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local data — recordings live on the Render persistent disk, NEVER in git
+data/
+_*_data/
+/var/data/
+
+# Secrets — never commit the token or any env file
+.env
+*.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
