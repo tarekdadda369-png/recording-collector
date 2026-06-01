@@ -15,8 +15,8 @@ Employee PC (start_recorder.bat)  ──upload on FINISH──►  this collecto
 ## 1. Deploy on Render (5 minutes, once)
 
 1. Push this repo to GitHub.
-2. Render → **New** → **Blueprint** → pick this repo. Render reads `collector/render.yaml` and
-   provisions the web service + a 1 GB persistent disk automatically.
+2. Render → **New** → **Blueprint** → pick this repo. Render reads `render.yaml` (at the repo
+   root) and provisions the web service + a 1 GB persistent disk automatically.
 3. After it deploys, open the service → **Environment** → copy the auto-generated
    **`COLLECTOR_TOKEN`** value. (This is the shared password.)
 4. Your inbox URL is `https://<your-service>.onrender.com`.
